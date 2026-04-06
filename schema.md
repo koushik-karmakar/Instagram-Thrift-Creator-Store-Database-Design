@@ -1,3 +1,5 @@
+## Eraser Diagram Code
+```
 users (From Instagram) [icon: user] {
   id serial pk
   username varchar(50) unique not null
@@ -9,23 +11,24 @@ users (From Instagram) [icon: user] {
   pofile_picture text
 }
 
-customer [icon: azure-my-customers]{
+customer [icon: azure-my-customers] {
   id serial pk
   address text
-  customer_id int fk, 
+  customer_id int fk
 }
 
-product [icon:gcp-producer-portal]{
+product [icon: gcp-producer-portal] {
   id serial pk
   name varchar(50) unique not null
-  description text 
+  description text
   product_type enum [thrifted, handmade]
   price decimal(10,2) not null
   category varchar(20) not null
   size varchar(20)
-  weight decimal(10,2) 
+  weight decimal(10,2)
   color varchar(30)
 }
+
 thrifted_product {
   id serial pk
   product_id int fk
@@ -40,13 +43,13 @@ handmade_product {
   restock_possible boolean
 }
 
-inventory[icon:gcp-os-inventory-management]{
+inventory [icon: gcp-os-inventory-management] {
   id serial pk
   product_qty int
   product_id int fk
 }
 
-order [icon:d365-intelligent-order-management]{
+order [icon: d365-intelligent-order-management] {
   id serial pk
   customer_id int fk
   total_amount decimal(10,2)
@@ -54,7 +57,7 @@ order [icon:d365-intelligent-order-management]{
   order_status enum [pending, processing, shipped, cancelled]
 }
 
-orderitem[icon:d365-intelligent-order-management] {
+orderitem [icon: d365-intelligent-order-management] {
   id serial pk
   order_id int fk
   product_id int fk
@@ -62,7 +65,7 @@ orderitem[icon:d365-intelligent-order-management] {
   unit_price decimal(10,2)
 }
 
-payment[icon:payment]{
+payment [icon: payment] {
   id serial pk
   order_id int fk
   paid_amount decimal(10,2)
@@ -71,7 +74,7 @@ payment[icon:payment]{
   payment_status enum [pending, paid, failed, refunded]
 }
 
-shipping[icon:ship]{
+shipping [icon: ship] {
   id serial pk
   order_id int fk
   courier_id int fk (not show here)
@@ -89,7 +92,4 @@ product.id - thrifted_product.product_id
 product.id - handmade_product.product_id
 order.id - payment.order_id
 order.id - shipping.order_id
-
-
-
-
+```
