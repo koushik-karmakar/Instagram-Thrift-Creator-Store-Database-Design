@@ -3,7 +3,7 @@ Instagram Thrift Creator Store — Database Design
 A database design project for a small Instagram-based thrift and handmade product store.
 
 ER Diagram
-Show Image
+![Project Diagram](https://res.cloudinary.com/db7qmdfr2/image/upload/v1775477037/diagram-export-4-6-2026-5_21_00-PM_kul4ht.png)
 
 Overview
 This project models the database for a creator-run store that sells thrifted and handmade items through Instagram DMs and WhatsApp. The goal is to manage products, inventory, orders, payments, and shipping in a clean and normalized way.
